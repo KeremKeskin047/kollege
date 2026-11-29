@@ -105,7 +105,8 @@ async function working() {
   mkdirSync(backup, { recursive: true });
   const A = await open(electron, [resolve('deneme-app'), '--lang=de'], { KL_VERI: data, KL_TEST_KLASOR: backup, KL_LISANS_ADRESI: 'http://127.0.0.1:1' }, 9334);
   check(await A.until(`!!document.getElementById('biz-name')`), 'işleyiş: işletme formu geldi');
-  await A.ev(`(()=>{const e=document.getElementById('biz-name');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'Mac Probe GmbH');e.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(()=>e.form.requestSubmit(),200)})()`);
+  // KDV durumu zorunlu alandır
+  await A.ev(`(()=>{const set=(id,P,v)=>{const e=document.getElementById(id);Object.getOwnPropertyDescriptor(P.prototype,'value').set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};set('biz-vat-status',HTMLSelectElement,'yes');set('biz-name',HTMLInputElement,'Mac Probe GmbH');setTimeout(()=>document.getElementById('biz-name').form.requestSubmit(),200)})()`);
   check(await A.until(`document.body.innerText.includes('Mac Probe GmbH') && !document.getElementById('biz-name')`), 'işleyiş: işletme kuruldu');
   const id = '11111111-2222-4333-8444-555555555555';
   const key = await A.ev(`window.terra.syncKeySet('${id}','ZGVuZW1l').then(()=>window.terra.syncKeyGet('${id}'))`).catch((e) => e.message);
