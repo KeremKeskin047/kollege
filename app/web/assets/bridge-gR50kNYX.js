@@ -1,0 +1,1 @@
+var e=()=>typeof window>`u`?null:window.terra??null,t=()=>e()!==null,n=()=>t()||!1;export{n,e as r,t};

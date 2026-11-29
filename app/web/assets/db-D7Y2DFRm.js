@@ -1,0 +1,1 @@
+import{n as e}from"./legacy-ESwP1bPJ.js";import{n as t,t as n}from"./db-BqQGthKM.js";export{e as DB_NAME,n as KollegeDB,t as journalOf};
