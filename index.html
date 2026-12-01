@@ -34,10 +34,10 @@
      Boş bırakılırsa “İndir” düğmesi indirme bölümüne kaydırır ve
      orada dosyanın henüz yayında olmadığı yazar.
      ───────────────────────────────────────────────────────────── */
-  const SURUM = "0.5.0";
+  const SURUM = "0.5.2";
   const INDIRMELER = {
-    windows: { adres: "https://github.com/KeremKeskin047/kollege/releases/download/v0.5.0/Kollege-Kurulum-0.5.0.exe", boyut: 118, bilgi: "infoWin" },
-    mac: { adres: "https://github.com/KeremKeskin047/kollege/releases/download/v0.5.0/Kollege-Mac-0.5.0.dmg", boyut: 250, bilgi: "infoMac" },
+    windows: { adres: "https://github.com/KeremKeskin047/kollege/releases/download/v0.5.2/Kollege-Kurulum-0.5.2.exe", boyut: 118, bilgi: "infoWin", surum: "0.5.2" },
+    mac: { adres: "https://github.com/KeremKeskin047/kollege/releases/download/v0.5.0/Kollege-Mac-0.5.0.dmg", boyut: 250, bilgi: "infoMac", surum: "0.5.0" },
   };
 </script>
 
@@ -495,7 +495,7 @@ footer .kap { display: flex; flex-wrap: wrap; justify-content: space-between; ga
   });
   document.querySelectorAll("p[data-bilgi]").forEach((p) => {
     const d = INDIRMELER[p.dataset.bilgi];
-    p.textContent = (d ? CEVIRI[d.bilgi] : CEVIRI.infoBoth).replace("{v}", SURUM).replace("{mb}", d?.boyut);
+    p.textContent = (d ? CEVIRI[d.bilgi] : CEVIRI.infoBoth).replace("{v}", d?.surum ?? SURUM).replace("{mb}", d?.boyut);
     p.hidden = false;
   });
 
